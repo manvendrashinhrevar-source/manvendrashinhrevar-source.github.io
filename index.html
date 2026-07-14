@@ -183,6 +183,32 @@
   .proj-tags{display:flex; flex-wrap:wrap; gap:7px; margin-top:18px; position:relative; z-index:1;}
   .proj-tags span{font-size:11px; font-weight:600; color:var(--text); background:rgba(255,255,255,0.07); padding:4px 10px; border-radius:100px;}
 
+  .live-sites{margin-top:44px;}
+  .cat-group{margin-bottom:36px;}
+  .cat-head{
+    display:flex; align-items:center; gap:10px; margin-bottom:16px;
+    font-family:'Unbounded', sans-serif; font-size:13px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; color:var(--text);
+  }
+  .cat-count{
+    font-family:'Plus Jakarta Sans', sans-serif; font-size:11.5px; font-weight:600; text-transform:none; letter-spacing:0;
+    color:var(--purple); background:rgba(168,85,247,0.14); padding:3px 10px; border-radius:100px;
+  }
+  .live-list{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+  .live-row{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    background:var(--surface); border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:16px 18px;
+    transition:transform .2s, border-color .2s, background .2s;
+  }
+  .live-row:hover{transform:translateY(-2px); border-color:rgba(168,85,247,0.4); background:var(--surface-2);}
+  .live-row .live-name{display:block; font-family:'Unbounded', sans-serif; font-size:13.5px; font-weight:600;}
+  .live-row .live-desc{display:block; font-size:12.5px; color:var(--text-dim); margin-top:4px;}
+  .visit-btn{
+    flex-shrink:0; font-size:12px; font-weight:700; padding:8px 14px; border-radius:100px;
+    border:1px solid rgba(255,255,255,0.14); color:var(--text); white-space:nowrap; transition:background .2s, border-color .2s;
+  }
+  .live-row:hover .visit-btn{background:var(--grad); border-color:transparent; color:#0D0B1A;}
+  .live-note{margin-top:8px; font-size:13px; color:var(--text-dim); font-style:italic;}
+
   .portfolio-banner{
     margin-top:36px; background:var(--grad); border-radius:26px; padding:38px 40px; display:flex; align-items:center; justify-content:space-between;
     flex-wrap:wrap; gap:20px; color:#0D0B1A;
@@ -213,13 +239,25 @@
   .contact-pill:hover{transform:translateY(-3px); background:rgba(255,255,255,0.09);}
   .contact-pill .ic{font-size:16px;}
 
+  .thanks{padding:90px 0 70px; text-align:center;}
+  .thanks-emoji{
+    font-size:30px; display:inline-block; color:var(--purple); margin-bottom:18px;
+    animation:spin 6s linear infinite;
+  }
+  @keyframes spin{from{transform:rotate(0deg);} to{transform:rotate(360deg);}}
+  .thanks h2{font-size:34px; font-weight:700; max-width:560px; margin:0 auto;}
+  .thanks-script{color:var(--pink); font-size:1.25em;}
+  .thanks p{color:var(--text-dim); max-width:440px; margin:18px auto 30px; font-size:15.5px;}
+
   footer{padding:36px 0; text-align:center; color:var(--text-dim); font-size:13px;}
   footer .heart{color:var(--pink);}
 
   @media (max-width:900px){
     .proj-grid{grid-template-columns:1fr 1fr;}
+    .live-list{grid-template-columns:1fr;}
   }
   @media (max-width:760px){
+    .live-list{grid-template-columns:1fr;}
     .nav-links{position:fixed; top:78px; left:20px; right:20px; background:var(--surface); flex-direction:column; padding:14px; border-radius:20px; border:1px solid rgba(255,255,255,0.08); display:none; gap:4px; z-index:99;}
     .nav-links.open{display:flex;}
     .nav-links a.pill{width:100%; text-align:center;}
@@ -237,7 +275,7 @@
   }
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto;}
-    .blob, .bubble, .marquee-track{animation:none !important;}
+    .blob, .bubble, .marquee-track, .thanks-emoji{animation:none !important;}
   }
   :focus-visible{outline:2px solid var(--purple); outline-offset:3px;}
 </style>
@@ -399,6 +437,121 @@
       </div>
     </div>
 
+    <div class="live-sites">
+      <div class="skill-group-label" style="margin-bottom:18px;">Live sites &amp; client work</div>
+
+      <div class="cat-group">
+        <div class="cat-head"><span>React.js</span><span class="cat-count">8 sites</span></div>
+        <div class="live-list">
+          <a class="live-row" href="https://logsnag.com" target="_blank" rel="noopener"><div><span class="live-name">logsnag.com</span><span class="live-desc">Real-time event tracking &amp; notifications</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://plausible.io" target="_blank" rel="noopener"><div><span class="live-name">plausible.io</span><span class="live-desc">Privacy-first web analytics</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://eleatcereal.com" target="_blank" rel="noopener"><div><span class="live-name">eleatcereal.com</span><span class="live-desc">Cereal &amp; breakfast foods brand</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://www.ayurvastra.in" target="_blank" rel="noopener"><div><span class="live-name">ayurvastra.in</span><span class="live-desc">Ayurvedic clothing &amp; wellness brand</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://twobrothersindiashop.com" target="_blank" rel="noopener"><div><span class="live-name">twobrothersindiashop.com</span><span class="live-desc">Indian handicrafts &amp; lifestyle store</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="http://trumotionmartialarts.com/" target="_blank" rel="noopener"><div><span class="live-name">trumotionmartialarts.com</span><span class="live-desc">Martial arts training academy</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://southcliffdentalgroup.com/" target="_blank" rel="noopener"><div><span class="live-name">southcliffdentalgroup.com</span><span class="live-desc">Dental care practice</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://www.houseofhoney.com/" target="_blank" rel="noopener"><div><span class="live-name">houseofhoney.com</span><span class="live-desc">Natural honey &amp; wellness products</span></div><span class="visit-btn">↗ Visit</span></a>
+        </div>
+      </div>
+
+      <div class="cat-group">
+        <div class="cat-head"><span>Shopify</span><span class="cat-count">9 sites</span></div>
+        <div class="live-list">
+          <a class="live-row" href="https://ridge.com" target="_blank" rel="noopener"><div><span class="live-name">ridge.com</span><span class="live-desc">Minimalist wallets &amp; EDC gear</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://ugmonk.com" target="_blank" rel="noopener"><div><span class="live-name">ugmonk.com</span><span class="live-desc">Minimalist apparel &amp; desk goods</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://www.tentree.com" target="_blank" rel="noopener"><div><span class="live-name">tentree.com</span><span class="live-desc">Sustainable apparel, plants trees per item</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://sirplus.co.uk" target="_blank" rel="noopener"><div><span class="live-name">sirplus.co.uk</span><span class="live-desc">Surplus food rescue &amp; delivery</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://notebooktherapy.com" target="_blank" rel="noopener"><div><span class="live-name">notebooktherapy.com</span><span class="live-desc">Cute stationery &amp; tech accessories</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://www.luxyhair.com" target="_blank" rel="noopener"><div><span class="live-name">luxyhair.com</span><span class="live-desc">Clip-in hair extensions brand</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://www.manitobah.com" target="_blank" rel="noopener"><div><span class="live-name">manitobah.com</span><span class="live-desc">Indigenous-owned footwear brand</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://aadhyaatmik.com" target="_blank" rel="noopener"><div><span class="live-name">aadhyaatmik.com</span><span class="live-desc">Spiritual &amp; wellness products</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://memorra.co/" target="_blank" rel="noopener"><div><span class="live-name">memorra.co</span><span class="live-desc">Personalized keepsake &amp; memory products</span></div><span class="visit-btn">↗ Visit</span></a>
+        </div>
+      </div>
+
+      <div class="cat-group">
+        <div class="cat-head"><span>Node.js</span><span class="cat-count">4 sites</span></div>
+        <div class="live-list">
+          <a class="live-row" href="https://roadmap.sh" target="_blank" rel="noopener"><div><span class="live-name">roadmap.sh</span><span class="live-desc">Developer learning roadmaps</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://www.aquamobnola.com" target="_blank" rel="noopener"><div><span class="live-name">aquamobnola.com</span><span class="live-desc">Mobile aquarium &amp; event rentals</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://www.pibank.es" target="_blank" rel="noopener"><div><span class="live-name">pibank.es</span><span class="live-desc">Digital banking platform</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://deepreef.net/" target="_blank" rel="noopener"><div><span class="live-name">deepreef.net</span><span class="live-desc">Marine &amp; diving community site</span></div><span class="visit-btn">↗ Visit</span></a>
+        </div>
+      </div>
+
+      <div class="cat-group">
+        <div class="cat-head"><span>PHP</span><span class="cat-count">4 sites</span></div>
+        <div class="live-list">
+          <a class="live-row" href="https://www.mahalo.be" target="_blank" rel="noopener"><div><span class="live-name">mahalo.be</span><span class="live-desc">Creative agency &amp; studio</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://en.boardgamearena.com" target="_blank" rel="noopener"><div><span class="live-name">boardgamearena.com</span><span class="live-desc">Online board game platform</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://www.kawaiibox.com" target="_blank" rel="noopener"><div><span class="live-name">kawaiibox.com</span><span class="live-desc">Kawaii-themed subscription box</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://www.aeroprecisionusa.com" target="_blank" rel="noopener"><div><span class="live-name">aeroprecisionusa.com</span><span class="live-desc">Firearms parts &amp; accessories</span></div><span class="visit-btn">↗ Visit</span></a>
+        </div>
+      </div>
+
+      <div class="cat-group">
+        <div class="cat-head"><span>WordPress</span><span class="cat-count">10 sites</span></div>
+        <div class="live-list">
+          <a class="live-row" href="https://www.soapstones.com" target="_blank" rel="noopener"><div><span class="live-name">soapstones.com</span><span class="live-desc">Handmade soap &amp; bath products</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://johnjohnstonphotography.co.uk" target="_blank" rel="noopener"><div><span class="live-name">johnjohnstonphotography.co.uk</span><span class="live-desc">Photography portfolio</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://www.zum-wildbach.de" target="_blank" rel="noopener"><div><span class="live-name">zum-wildbach.de</span><span class="live-desc">Hospitality &amp; guesthouse site</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://villagebakery.co.uk" target="_blank" rel="noopener"><div><span class="live-name">villagebakery.co.uk</span><span class="live-desc">Local bakery</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://blondiescookies.com" target="_blank" rel="noopener"><div><span class="live-name">blondiescookies.com</span><span class="live-desc">Cookie bakery brand</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://vitalhatco.com" target="_blank" rel="noopener"><div><span class="live-name">vitalhatco.com</span><span class="live-desc">Hats &amp; accessories brand</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://barefootbridetenerife.com" target="_blank" rel="noopener"><div><span class="live-name">barefootbridetenerife.com</span><span class="live-desc">Destination wedding services</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://www.bearnaturalorganics.com" target="_blank" rel="noopener"><div><span class="live-name">bearnaturalorganics.com</span><span class="live-desc">Organic skincare products</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://www.coastalcalibrations.com/" target="_blank" rel="noopener"><div><span class="live-name">coastalcalibrations.com</span><span class="live-desc">Instrument calibration services</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://rideitbabybikes.com" target="_blank" rel="noopener"><div><span class="live-name">rideitbabybikes.com</span><span class="live-desc">Kids&#39; balance bikes brand</span></div><span class="visit-btn">↗ Visit</span></a>
+        </div>
+      </div>
+
+      <div class="cat-group">
+        <div class="cat-head"><span>Laravel</span><span class="cat-count">4 sites</span></div>
+        <div class="live-list">
+          <a class="live-row" href="https://flarum.org" target="_blank" rel="noopener"><div><span class="live-name">flarum.org</span><span class="live-desc">Open-source forum software</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://kikiandgreen.com" target="_blank" rel="noopener"><div><span class="live-name">kikiandgreen.com</span><span class="live-desc">Lifestyle &amp; fashion brand</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://xania.ch" target="_blank" rel="noopener"><div><span class="live-name">xania.ch</span><span class="live-desc">Business &amp; services site</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://mstay.in" target="_blank" rel="noopener"><div><span class="live-name">mstay.in</span><span class="live-desc">Property rental &amp; stay booking platform</span></div><span class="visit-btn">↗ Visit</span></a>
+        </div>
+      </div>
+
+      <div class="cat-group">
+        <div class="cat-head"><span>HTML / CSS / JavaScript</span><span class="cat-count">6 sites</span></div>
+        <div class="live-list">
+          <a class="live-row" href="https://studioraton.com" target="_blank" rel="noopener"><div><span class="live-name">studioraton.com</span><span class="live-desc">Design studio</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://www.potgang.co.uk" target="_blank" rel="noopener"><div><span class="live-name">potgang.co.uk</span><span class="live-desc">Ceramics &amp; pottery brand</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://toadilyhandmadebeeswaxcandles.com" target="_blank" rel="noopener"><div><span class="live-name">toadilyhandmadebeeswaxcandles.com</span><span class="live-desc">Handmade beeswax candles</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://mylorecollective.com" target="_blank" rel="noopener"><div><span class="live-name">mylorecollective.com</span><span class="live-desc">Creative lifestyle collective</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://mi.kokako.co.nz" target="_blank" rel="noopener"><div><span class="live-name">mi.kokako.co.nz</span><span class="live-desc">Coffee roastery site</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://littleflowersoap.com" target="_blank" rel="noopener"><div><span class="live-name">littleflowersoap.com</span><span class="live-desc">Handmade soap brand</span></div><span class="visit-btn">↗ Visit</span></a>
+        </div>
+      </div>
+
+      <div class="cat-group">
+        <div class="cat-head"><span>Next.js</span><span class="cat-count">5 sites</span></div>
+        <div class="live-list">
+          <a class="live-row" href="https://www.omniux.io" target="_blank" rel="noopener"><div><span class="live-name">omniux.io</span><span class="live-desc">UX / design agency</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://azero.industries" target="_blank" rel="noopener"><div><span class="live-name">azero.industries</span><span class="live-desc">Industrial &amp; creative studio</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://goodfair1.myshopify.com" target="_blank" rel="noopener"><div><span class="live-name">goodfair1.myshopify.com</span><span class="live-desc">Secondhand &amp; thrift marketplace</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://memorra.co/" target="_blank" rel="noopener"><div><span class="live-name">memorra.co</span><span class="live-desc">Personalized keepsake products</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://railway.com" target="_blank" rel="noopener"><div><span class="live-name">railway.com</span><span class="live-desc">Cloud app deployment platform</span></div><span class="visit-btn">↗ Visit</span></a>
+        </div>
+      </div>
+
+      <div class="cat-group">
+        <div class="cat-head"><span>Webflow</span><span class="cat-count">5 sites</span></div>
+        <div class="live-list">
+          <a class="live-row" href="https://www.creativecorner.studio/" target="_blank" rel="noopener"><div><span class="live-name">creativecorner.studio</span><span class="live-desc">Creative design studio</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://www.studiobahubhashi.com/" target="_blank" rel="noopener"><div><span class="live-name">studiobahubhashi.com</span><span class="live-desc">Design studio</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://www.netbramha.com/" target="_blank" rel="noopener"><div><span class="live-name">netbramha.com</span><span class="live-desc">Software development agency</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://www.monolog.co/" target="_blank" rel="noopener"><div><span class="live-name">monolog.co</span><span class="live-desc">Branding &amp; design studio</span></div><span class="visit-btn">↗ Visit</span></a>
+          <a class="live-row" href="https://altergresources.com/" target="_blank" rel="noopener"><div><span class="live-name">altergresources.com</span><span class="live-desc">Consulting &amp; resources site</span></div><span class="visit-btn">↗ Visit</span></a>
+        </div>
+      </div>
+
+      <p class="live-note">55 live sites, pulled directly from my portfolio doc.</p>
+    </div>
+
     <div class="portfolio-banner">
       <div>
         <h4>Want to see more? ✦</h4>
@@ -422,6 +575,15 @@
         <a class="contact-pill" id="resumeBtnContact" href="#" download="Manvendrasinh_Revar_Resume.pdf"><span class="ic">📄</span> Download Resume</a>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="thanks">
+  <div class="wrap">
+    <span class="thanks-emoji">✦</span>
+    <h2>Thanks for stopping by<span class="hand thanks-script"> — really.</span></h2>
+    <p>Whether you're hiring, collaborating, or just poking around the internet, I'm glad you made it this far. Let's make something good.</p>
+    <a href="#contact" class="btn btn-grad">Get in touch ✦</a>
   </div>
 </section>
 
